@@ -31,22 +31,23 @@ function github({ issue, comments }) {
   // Narrow hint, never a settlement confirmation. Keep authors, transaction
   // strings and comment text out of the report.
   if (!Array.isArray(comments)) return result('review', 'comments-missing', url);
-  const statement = comments.find(c =>
-    ['OWNER', 'MEMBER'].includes(c?.author_association) &&
-    typeof c.html_url === 'string' && c.html_url.startsWith(url + '#issuecomment-') &&
-    /^\d+$/.test(c.html_url.slice((url + '#issuecomment-').length)) &&
-    typeof c.body === 'string' &&
-    /^(?:bounty\s+)?paid\s*:\s*\d+(?:\.\d+)?\s+USDC\b/i.test(c.body.trim())
-  );
-  if (statement) {
-    return result('review', issue.state === 'closed' ?
-      'closed-with-payment-note' : 'open-with-payment-note', statement.html_url);
+  const prefix = url + '#issuecomment-';
+  const seen = new Set();
+  for (const c of comments) {
+    if (typeof c?.body !== 'string' || typeof c.html_url !== 'string' ||
+        !c.html_url.startsWith(prefix) || !/^[1-9]\d*$/.test(c.html_url.slice(prefix.length))) continue;
+    if (['OWNER', 'MEMBER'].includes(c.author_association) &&
+        /^(?:bounty\s+)?paid\s*:\s*\d+(?:\.\d+)?\s+USDC\b/i.test(c.body.trim())) {
+      return result('review', issue.state === 'closed' ?
+        'closed-with-payment-note' : 'open-with-payment-note', c.html_url);
+    }
+    seen.add(c.html_url);
   }
   if (issue.state === 'closed') return result('review', 'closed-payment-unknown', url);
   if (!Number.isSafeInteger(issue.comments) || issue.comments < 0 ||
-      issue.comments !== comments.length ||
-      comments.some(c => typeof c?.body !== 'string' || typeof c?.html_url !== 'string' ||
-        !c.html_url.startsWith(url + '#issuecomment-'))) return result('review', 'incomplete-comments', url);
+      issue.comments !== comments.length || seen.size !== comments.length) {
+    return result('review', 'incomplete-comments', url);
+  }
   return result('display', 'issue-open-only', url);
 }
 

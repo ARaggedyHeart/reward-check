@@ -86,3 +86,16 @@ test('CLI gives stable exit codes and does not echo invalid input', () => {
   assert.ok(!bad.stderr.includes('not-public'));
   assert.equal(exec(['--as-of', 'today']).status, 2);
 });
+
+test('overlapping pages and malformed anchors cannot satisfy a comment count', () => {
+  const issue = { ...gh.issue, state: 'open', comments: 2 };
+  const entry = n => ({ html_url: issue.html_url + '#issuecomment-' + n, body: 'ok' });
+  const result = comments => run({ ...gh, issue, comments }).reason;
+  for (const n of ['1', '01', '', '0', '2/edit', '2?query', ' 2']) {
+    assert.equal(result([entry(1), entry(n)]), 'incomplete-comments');
+  }
+  assert.equal(result([entry(1), entry(2)]), 'issue-open-only');
+  assert.equal(result([entry('9007199254740992'), entry('9007199254740993')]), 'issue-open-only');
+  assert.equal(result([entry(99), gh.comments[0]]), 'open-with-payment-note');
+  assert.equal(result([gh.comments[0], entry(99)]), 'open-with-payment-note');
+});

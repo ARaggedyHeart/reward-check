@@ -10,7 +10,7 @@ Use Node.js 20 or newer. The demo only reads the included JSON. No package insta
 
 ```sh
 node cli.mjs --csv --as-of 2026-01-01T00:00:10Z < samples/records.json
-node --test check.test.mjs
+node --test check.test.mjs examples/metrics.test.mjs
 ```
 
 The sample contains three invented records. Its URLs illustrate the output format. For real evidence, see the [source notes](FINDINGS.md).
@@ -27,7 +27,7 @@ Pipe a JSON array to standard input. Each item needs a unique listing `id`, a `k
 
 | Kind | Add to the row | What the check covers |
 | --- | --- | --- |
-| `github` | `issue` from the public GitHub Issues API and `comments` from every page of the issue comments | State, completeness by count and a narrow pattern for owner or member payment notes |
+| `github` | `issue` from the public GitHub Issues API and `comments` from every page of the issue comments | State, matching row and distinct comment counts and a narrow pattern for owner or member payment notes |
 | `taskmarket` | `task` from the Taskmarket task list and your board’s `advertisedSymbol` | Raw six-decimal gross reward, chain ID and expected asset |
 | `verdikta` | Numeric `jobId` and the full `status` response from that job’s on-chain status endpoint | Linked ID, freshness, deadline, preparation cutoff, named wallet and prepay |
 
@@ -48,6 +48,11 @@ The CLI exits with 2 for invalid JSON or arguments. With `--flag` it exits with 
 - **Display** applies only to the named check. An asset match says nothing about a deadline. An open issue may lack funds. A wallet match does not establish that the work qualifies.
 
 The tool reads data you supply and trusts its provenance. Comments are hints. It does not authenticate a commenter, verify transactions, infer that a reward was paid, predict a payout or authorize spending. Do not send private keys, signed messages, access tokens or customer exports.
+
+## Engineering notes
+
+- [Four comments arrived. Where did the fourth one go?](examples/overlap.md) Reproduce a missing payment note with overlapping pages.
+- [A broken import and a quiet day should look different in Prometheus](examples/metrics.md) Publish five metrics from a batch job and check what survives a failed run.
 
 ## Need this connected to your board?
 
