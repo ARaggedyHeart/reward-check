@@ -4,6 +4,8 @@ Check a bounty before you put it in a job feed. This local tool flags a closed i
 
 **[See the six source records behind the checks](FINDINGS.md)** · [Sample input](samples/records.json) · [Request an integration](https://github.com/ARaggedyHeart/reward-check/issues/new)
 
+[How 149 open bounties narrowed to eight candidates for a new worker](examples/entry-window.md) · [Download the grouped counts](samples/entry-window.csv)
+
 ## Try it in 30 seconds
 
 Use Node.js 20 or newer. The demo only reads the included JSON. No package install, API access, wallet connection or network calls.
