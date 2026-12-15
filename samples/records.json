@@ -1,0 +1,46 @@
+[
+  {
+    "id": "sample-issue",
+    "kind": "github",
+    "issue": {
+      "html_url": "https://github.com/example/example/issues/42",
+      "state": "closed",
+      "comments": 1
+    },
+    "comments": [
+      {
+        "author_association": "OWNER",
+        "html_url": "https://github.com/example/example/issues/42#issuecomment-99",
+        "body": "Bounty paid: 75 USDC on Solana"
+      }
+    ]
+  },
+  {
+    "id": "sample-task",
+    "kind": "taskmarket",
+    "advertisedSymbol": "USDC",
+    "task": {
+      "id": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "chainId": 4217,
+      "reward": "4750000"
+    }
+  },
+  {
+    "id": "sample-job",
+    "kind": "verdikta",
+    "jobId": 90001,
+    "status": {
+      "success": true,
+      "bountyId": 90001,
+      "linkage": { "onChain": true, "state": "linked" },
+      "fetchedAt": "2026-01-01T00:00:00Z",
+      "status": "OPEN",
+      "isAcceptingSubmissions": true,
+      "deadlinePassed": false,
+      "submissionDeadline": 1767312000,
+      "prepareCutoff": "1767311999",
+      "requiredPrepay": "123000000000000",
+      "targetHunter": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd"
+    }
+  }
+]
